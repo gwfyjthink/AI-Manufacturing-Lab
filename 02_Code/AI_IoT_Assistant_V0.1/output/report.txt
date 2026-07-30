@@ -1,0 +1,13 @@
+==============================
+AI IoT Device Analysis Report
+==============================
+
+Maximum Temperature: 75 ℃
+
+Average Temperature: 65.17 ℃
+
+Warning Count: 1
+
+Recommendation:
+- Check abnormal devices
+- Check cooling system
