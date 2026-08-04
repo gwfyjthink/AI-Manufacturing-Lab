@@ -1,0 +1,9 @@
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\bin\Debug\DealDataForKuaigeService.exe.config
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\bin\Debug\DealDataForKuaigeService.exe
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\bin\Debug\DealDataForKuaigeService.pdb
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.ProjectInstaller.resources
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.csproj.GenerateResource.cache
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.csproj.CoreCompileInputs.cache
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.exe
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.pdb
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\DealDataForKuaigeService\obj\Debug\DealDataForKuaigeService.csproj.AssemblyReference.cache

@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="Chulture.Core.Model.Entity" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+  <EntityContainer Name="IlsEntitiesContainer" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CS_SYS_ACCOUNT" EntityType="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT" />
+    <EntitySet Name="CS_SYS_ACCOUNT_ACTION_LOG" EntityType="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT_ACTION_LOG" />
+    <EntitySet Name="CS_SYS_ACCOUNT_ROLE" EntityType="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT_ROLE" />
+    <EntitySet Name="CS_BNS_ORDER" EntityType="Chulture.Core.Model.Entity.CS_BNS_ORDER" />
+    <EntitySet Name="CS_BNS_ORDER_DETAILS" EntityType="Chulture.Core.Model.Entity.CS_BNS_ORDER_DETAILS" />
+    <EntitySet Name="CS_BNS_ORDER_RECORD" EntityType="Chulture.Core.Model.Entity.CS_BNS_ORDER_RECORD" />
+    <EntitySet Name="CS_BNS_UNIT" EntityType="Chulture.Core.Model.Entity.CS_BNS_UNIT" />
+  </EntityContainer>
+  <EntityType Name="CS_SYS_ACCOUNT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AcocuntPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="CreateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreateTime" Type="DateTime" />
+    <Property Name="UpdateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UpdateTime" Type="DateTime" />
+  </EntityType>
+  <EntityType Name="CS_SYS_ACCOUNT_ACTION_LOG">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AccountID" Type="Int32" />
+    <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Moudle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="ActionRemark" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+    <Property Name="LogTime" Type="DateTime" />
+    <Property Name="Details" Type="String" MaxLength="65535" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="CS_SYS_ACCOUNT_ROLE">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AccountID" Type="Int32" />
+    <Property Name="RoleID" Type="Int32" />
+    <Property Name="CreateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreateTime" Type="DateTime" />
+    <Property Name="UpdateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UpdateTime" Type="DateTime" />
+  </EntityType>
+  <EntityType Name="CS_BNS_ORDER">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="order_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="store_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="estimated_number_boxes" Type="Int32" />
+    <Property Name="actual_number_boxes" Type="Int32" />
+    <Property Name="place_order_time" Type="DateTime" />
+    <Property Name="receive_order_time" Type="DateTime" />
+    <Property Name="place_order_person" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="CS_BNS_ORDER_DETAILS">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="order_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="unit_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="box_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="store_line_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="store_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="place_order_time" Type="DateTime" />
+  </EntityType>
+  <EntityType Name="CS_BNS_ORDER_RECORD">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="store_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="order_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="unit_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="order_time" Type="DateTime" />
+    <Property Name="store_line_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="store_line_details" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="sendee" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="CS_BNS_UNIT">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="unit_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="states" Type="Int32" />
+    <Property Name="power" Type="Int32" />
+  </EntityType>
+</Schema>

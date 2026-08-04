@@ -1,0 +1,68 @@
+10:11:33: Information: Begin2022年9月18日 22:11
+10:11:33: Information: Nodes2022年9月18日 22:11
+10:11:33: Information: Heartbeat2022年9月18日 22:11
+10:11:33: Information: 5B: 2022年9月18日 22:11
+10:11:34: Information: 5E: 2022年9月18日 22:11
+10:11:34: Information: E: 2022年9月18日 22:11
+10:11:34: Information: 5B: 2022年9月18日 22:11
+10:11:34: Information: 5E: 2022年9月18日 22:11
+10:11:34: Information: E: 2022年9月18日 22:11
+10:11:34: Information: 13B: 2022年9月18日 22:11
+10:11:35: Information: 13E: 2022年9月18日 22:11
+10:11:35: Information: E: 2022年9月18日 22:11
+10:11:35: Information: 7B: 2022年9月18日 22:11
+10:11:36: Information: 8E: 2022年9月18日 22:11
+10:11:36: Information: 7B: 2022年9月18日 22:11
+10:11:36: Information: 8E: 2022年9月18日 22:11
+10:11:36: Information: E: 2022年9月18日 22:11
+10:11:36: Information: 5B: 2022年9月18日 22:11
+10:11:37: Information: 5E: 2022年9月18日 22:11
+10:11:37: Information: E: 2022年9月18日 22:11
+10:11:37: Information: 11E: 2022年9月18日 22:11
+10:11:37: Information: E: 2022年9月18日 22:11
+10:11:38: Information: 11E: 2022年9月18日 22:11
+10:11:38: Information: E: 2022年9月18日 22:11
+10:11:38: Information: 7B: 2022年9月18日 22:11
+10:11:38: Information: 8E: 2022年9月18日 22:11
+10:11:38: Information: 7B: 2022年9月18日 22:11
+10:11:39: Information: 8E: 2022年9月18日 22:11
+10:11:39: Information: 7B: 2022年9月18日 22:11
+10:11:39: Information: 8E: 2022年9月18日 22:11
+10:11:39: Information: E: 2022年9月18日 22:11
+10:11:39: Information: 7B: 2022年9月18日 22:11
+10:11:40: Information: 8E: 2022年9月18日 22:11
+10:11:40: Information: 7B: 2022年9月18日 22:11
+10:11:40: Information: 8E: 2022年9月18日 22:11
+10:11:40: Information: 7B: 2022年9月18日 22:11
+10:11:41: Information: 8E: 2022年9月18日 22:11
+10:11:41: Information: 7B: 2022年9月18日 22:11
+10:11:41: Information: 8E: 2022年9月18日 22:11
+10:11:41: Information: E: 2022年9月18日 22:11
+10:11:41: Information: 11B: 2022年9月18日 22:11
+10:11:41: Information: 0B: 2022年9月18日 22:11
+10:11:42: Information: 0E: 2022年9月18日 22:11
+10:11:42: Information: 0B: 2022年9月18日 22:11
+10:11:42: Information: 0E: 2022年9月18日 22:11
+10:11:42: Information: E: 2022年9月18日 22:11
+10:11:42: Information: 11E: 2022年9月18日 22:11
+10:11:42: Information: E: 2022年9月18日 22:11
+10:11:43: Information: 10B: 2022年9月18日 22:11
+10:11:43: Information: 10E: 2022年9月18日 22:11
+10:11:43: Information: 10B: 2022年9月18日 22:11
+10:11:43: Information: 10E: 2022年9月18日 22:11
+10:11:43: Information: E: 2022年9月18日 22:11
+10:11:43: Information: 10B: 2022年9月18日 22:11
+10:11:44: Information: 10E: 2022年9月18日 22:11
+10:11:44: Information: 10B: 2022年9月18日 22:11
+10:11:44: Information: 10E: 2022年9月18日 22:11
+10:11:44: Information: E: 2022年9月18日 22:11
+10:11:44: Information: 5B: 2022年9月18日 22:11
+10:11:45: Information: 5E: 2022年9月18日 22:11
+10:11:45: Information: E: 2022年9月18日 22:11
+10:11:45: Information: 5B: 2022年9月18日 22:11
+10:11:45: Information: ERROR: 2022年9月18日 22:11System.Data.SyntaxErrorException: 无法解释位置 21 的标记“.”。
+   在 System.Data.ExpressionParser.Parse()
+   在 System.Data.DataExpression..ctor(DataTable table, String expression, Type type)
+   在 System.Data.DataTable.Compute(String expression, String filter)
+   在 DealDataForKuaigeService.Service1.DoIt()
+10:11:45: Information: End2022年9月18日

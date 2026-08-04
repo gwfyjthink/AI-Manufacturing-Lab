@@ -1,0 +1,15 @@
+08:57:34: Information: Start
+08:57:36: Error: Exception: JsonSerializationException
+               Message: Unexpected JSON token when reading DataTable: StartObject. Path '[0].deviceData', line 6, position 19.
+               Source: Newtonsoft.Json
+               StackTrace:    在 Newtonsoft.Json.Converters.DataTableConverter.GetColumnDataType(JsonReader reader)
+   在 Newtonsoft.Json.Converters.DataTableConverter.CreateRow(JsonReader reader, DataTable dt, JsonSerializer serializer)
+   在 Newtonsoft.Json.Converters.DataTableConverter.ReadJson(JsonReader reader, Type objectType, Object existingValue, JsonSerializer serializer)
+   在 Newtonsoft.Json.Serialization.JsonSerializerInternalReader.DeserializeConvertable(JsonConverter converter, JsonReader reader, Type objectType, Object existingValue)
+   在 Newtonsoft.Json.Serialization.JsonSerializerInternalReader.Deserialize(JsonReader reader, Type objectType, Boolean checkAdditionalContent)
+   在 Newtonsoft.Json.JsonSerializer.DeserializeInternal(JsonReader reader, Type objectType)
+   在 Newtonsoft.Json.JsonConvert.DeserializeObject(String value, Type type, JsonSerializerSettings settings)
+   在 Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value, JsonSerializerSettings settings)
+   在 Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value)
+   在 GetDataByWebAPI.Program.Main(String[] args) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 76
+

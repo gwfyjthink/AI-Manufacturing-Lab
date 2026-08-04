@@ -1,0 +1,11 @@
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\bin\x86\Release\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\bin\x86\Release\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\bin\x86\Release\MySql.Data.dll
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\obj\x86\Release\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\obj\x86\Release\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\bin\x86\Release\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\bin\x86\Release\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\bin\x86\Release\MySql.Data.dll
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Release\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Release\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Release\COMMON_LIB.csprojResolveAssemblyReference.cache

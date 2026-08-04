@@ -1,0 +1,39 @@
+10:51:04: Information: Start4
+10:51:58: Error: Exception: Exception
+               Message: Invalid object name 'SHILIAN_LOCATION_V4'.
+               Source: Client
+               StackTrace:    在 Client.SQLHelper.Query(String SQLString)
+   在 Client.C_资料处理.GetDataV4(String strBegin, String strEnd)
+
+10:52:07: Information: Start4
+10:52:28: Error: Exception: SqlException
+               Message: Invalid object name 'dbo.CALLWEBAPI_LOG'.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 Client.SQLHelper.ExecuteSql(String SQLString)
+   在 Client.C_资料处理.DBLog(String type, String content)
+   在 Client.C_资料处理.HttpGetLocation(String url, String apiKey)
+   在 Client.C_资料处理.GetDataV4(String strBegin, String strEnd)
+
+10:52:54: Information: Start4
+10:54:30: Error: Exception: Exception
+               Message: Invalid object name 'Yuanyi.SHILIAN_LOCATION_V4'.
+               Source: Client
+               StackTrace:    在 Client.SQLHelper.Query(String SQLString)
+   在 Client.C_资料处理.GetDataV4(String strBegin, String strEnd)
+
+10:54:36: Information: Start4
+11:05:03: Error: Exception: SqlException
+               Message: Invalid object name 'dbo.CALLWEBAPI_LOG'.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 Client.SQLHelper.ExecuteSql(String SQLString)
+   在 Client.C_资料处理.DBLog(String type, String content)
+   在 Client.C_资料处理.HttpGetDeviceHistory(String url, String apiKey, String id, String QueryDeviceid, String strBegin, String strEnd)
+   在 Client.C_资料处理.GetDataV4(String strBegin, String strEnd)
+
+11:05:55: Information: Start4
+11:10:08: Error: Exception: NullReferenceException
+               Message: 未将对象引用设置到对象的实例。
+               Source: Client
+               StackTrace:    在 Client.C_资料处理.GetDataV4(String strBegin, String strEnd)
+
+11:10:26: Information: Start4

@@ -1,0 +1,10 @@
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\ServiceManageForm.exe.config
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\ServiceManageForm.exe
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\ServiceManageForm.pdb
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.csproj.AssemblyReference.cache
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.Form1.resources
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.Properties.Resources.resources
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.csproj.GenerateResource.cache
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.csproj.CoreCompileInputs.cache
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.exe
+D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\obj\Debug\ServiceManageForm.pdb

@@ -4,6 +4,7 @@ from analysis.device_analysis import *
 # Press Shift+F10 to execute it or replace it with your code.
 # Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
+from ai.llm_assistant import *
 
 def print_hi(name):
     # Use a breakpoint in the code line below to debug your script.
@@ -12,18 +13,27 @@ def print_hi(name):
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    file = "data/device_data.csv"
 
-    df = load_data(file)
 
-    result = temperature_analysis(df)
+    device_info = """
+    设备:
+    A001
 
-    generate_report(
-        result,
-        "output/report.txt"
-    )
+    温度:
+    75℃
 
-    print("Report generated!")
+    压力:
+    1.5MPa
+
+    状态:
+    Warning
+    """
+
+    prompt = build_prompt(device_info)
+
+    result = ask_ai(prompt)
+
+    print(result)
 
 
 

@@ -1,0 +1,193 @@
+D:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe.config
+D:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe
+D:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.pdb
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\Microsoft.Win32.Primitives.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\MQTTnet.Core.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\MQTTnet.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\SQLServerDAL.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.AppContext.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Console.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Globalization.Calendars.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.ZipFile.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.Primitives.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Http.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Security.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Sockets.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Algorithms.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Encoding.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Primitives.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.X509Certificates.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Xml.ReaderWriter.dll
+D:\project\MqttTest\MqttClientWin\bin\Debug\SQLServerDAL.pdb
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.pdb
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.xml
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.pdb
+D:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.xml
+D:\project\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csprojResolveAssemblyReference.cache
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.FmMqttClient.resources
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.Properties.Resources.resources
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.GenerateResource.Cache
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CoreCompileInputs.cache
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.exe
+D:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.pdb
+E:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe.config
+E:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe
+E:\project\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.pdb
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\Microsoft.Win32.Primitives.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\MQTTnet.Core.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\MQTTnet.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\SQLServerDAL.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.AppContext.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Console.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Globalization.Calendars.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.ZipFile.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.Primitives.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Http.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Security.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Net.Sockets.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Runtime.InteropServices.RuntimeInformation.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Algorithms.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Encoding.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Primitives.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.X509Certificates.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Xml.ReaderWriter.dll
+E:\project\MqttTest\MqttClientWin\bin\Debug\SQLServerDAL.pdb
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.pdb
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.xml
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.pdb
+E:\project\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.xml
+E:\project\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csprojAssemblyReference.cache
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.FmMqttClient.resources
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.Properties.Resources.resources
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.GenerateResource.cache
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CoreCompileInputs.cache
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CopyComplete
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.exe
+E:\project\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.pdb
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\MqttClientWin.exe.config
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\MqttClientWin.exe
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\MqttClientWin.pdb
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Microsoft.Win32.Primitives.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\MQTTnet.Core.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\MQTTnet.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.AppContext.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Console.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Globalization.Calendars.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.IO.Compression.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.IO.Compression.ZipFile.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.IO.FileSystem.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.IO.FileSystem.Primitives.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Net.Http.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Net.Security.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Net.Sockets.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Runtime.InteropServices.RuntimeInformation.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Security.Cryptography.Algorithms.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Security.Cryptography.Encoding.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Security.Cryptography.Primitives.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Security.Cryptography.X509Certificates.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Xml.ReaderWriter.dll
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.pdb
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.xml
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.pdb
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.xml
+E:\project\MqttTest - 副本\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.csprojAssemblyReference.cache
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.FmMqttClient.resources
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.Properties.Resources.resources
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.csproj.GenerateResource.cache
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.csproj.CoreCompileInputs.cache
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.csproj.CopyComplete
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.exe
+E:\project\MqttTest - 副本\MqttClientWin\obj\Debug\MqttClientWin.pdb
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe.config
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.pdb
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Microsoft.Win32.Primitives.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\MQTTnet.Core.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\MQTTnet.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.AppContext.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Console.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Globalization.Calendars.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.ZipFile.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.Primitives.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Net.Http.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Net.Security.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Net.Sockets.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Algorithms.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Encoding.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Primitives.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.X509Certificates.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Xml.ReaderWriter.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.pdb
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.xml
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.pdb
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.xml
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csprojAssemblyReference.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.FmMqttClient.resources
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.Properties.Resources.resources
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.GenerateResource.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CopyComplete
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.exe
+C:\Users\Administrator\Desktop\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe.config
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.exe
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\MqttClientWin.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Microsoft.Win32.Primitives.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\MQTTnet.Core.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\MQTTnet.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.AppContext.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Console.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Globalization.Calendars.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.IO.Compression.ZipFile.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.IO.FileSystem.Primitives.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Net.Http.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Net.Security.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Net.Sockets.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Algorithms.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Encoding.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.Primitives.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Security.Cryptography.X509Certificates.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Xml.ReaderWriter.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.xml
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\Apache.NMS.ActiveMQ.xml
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.FmMqttClient.resources
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.Properties.Resources.resources
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.GenerateResource.cache
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CoreCompileInputs.cache
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.CopyComplete
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.exe
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttClientWin\obj\Debug\MqttClientWin.csproj.AssemblyReference.cache

@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+  <Alias Key="Model" Value="IlsEntities" />
+  <Alias Key="Target" Value="IlsEntities.Store" />
+  <EntityContainerMapping CdmEntityContainer="IlsEntitiesContainer" StorageEntityContainer="IlsEntitiesStoreContainer">
+    <EntitySetMapping Name="CS_SYS_ACCOUNT">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT">
+        <MappingFragment StoreEntitySet="CS_SYS_ACCOUNT">
+          <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
+          <ScalarProperty Name="UpdateUser" ColumnName="UpdateUser" />
+          <ScalarProperty Name="CreateTime" ColumnName="CreateTime" />
+          <ScalarProperty Name="CreateUser" ColumnName="CreateUser" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="AcocuntPassword" ColumnName="AcocuntPassword" />
+          <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_SYS_ACCOUNT_ACTION_LOG">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT_ACTION_LOG">
+        <MappingFragment StoreEntitySet="CS_SYS_ACCOUNT_ACTION_LOG">
+          <ScalarProperty Name="Details" ColumnName="Details" />
+          <ScalarProperty Name="LogTime" ColumnName="LogTime" />
+          <ScalarProperty Name="ActionRemark" ColumnName="ActionRemark" />
+          <ScalarProperty Name="Moudle" ColumnName="Moudle" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+          <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_SYS_ACCOUNT_ROLE">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_SYS_ACCOUNT_ROLE">
+        <MappingFragment StoreEntitySet="CS_SYS_ACCOUNT_ROLE">
+          <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
+          <ScalarProperty Name="UpdateUser" ColumnName="UpdateUser" />
+          <ScalarProperty Name="CreateTime" ColumnName="CreateTime" />
+          <ScalarProperty Name="CreateUser" ColumnName="CreateUser" />
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_BNS_ORDER">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_BNS_ORDER">
+        <MappingFragment StoreEntitySet="CS_BNS_ORDER">
+          <ScalarProperty Name="place_order_person" ColumnName="place_order_person" />
+          <ScalarProperty Name="receive_order_time" ColumnName="receive_order_time" />
+          <ScalarProperty Name="place_order_time" ColumnName="place_order_time" />
+          <ScalarProperty Name="actual_number_boxes" ColumnName="actual_number_boxes" />
+          <ScalarProperty Name="estimated_number_boxes" ColumnName="estimated_number_boxes" />
+          <ScalarProperty Name="store_id" ColumnName="store_id" />
+          <ScalarProperty Name="order_id" ColumnName="order_id" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_BNS_ORDER_DETAILS">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_BNS_ORDER_DETAILS">
+        <MappingFragment StoreEntitySet="CS_BNS_ORDER_DETAILS">
+          <ScalarProperty Name="place_order_time" ColumnName="place_order_time" />
+          <ScalarProperty Name="store_id" ColumnName="store_id" />
+          <ScalarProperty Name="store_line_id" ColumnName="store_line_id" />
+          <ScalarProperty Name="box_id" ColumnName="box_id" />
+          <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+          <ScalarProperty Name="order_id" ColumnName="order_id" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_BNS_ORDER_RECORD">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_BNS_ORDER_RECORD">
+        <MappingFragment StoreEntitySet="CS_BNS_ORDER_RECORD">
+          <ScalarProperty Name="sendee" ColumnName="sendee" />
+          <ScalarProperty Name="store_line_details" ColumnName="store_line_details" />
+          <ScalarProperty Name="store_line_id" ColumnName="store_line_id" />
+          <ScalarProperty Name="order_time" ColumnName="order_time" />
+          <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+          <ScalarProperty Name="order_id" ColumnName="order_id" />
+          <ScalarProperty Name="store_id" ColumnName="store_id" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CS_BNS_UNIT">
+      <EntityTypeMapping TypeName="Chulture.Core.Model.Entity.CS_BNS_UNIT">
+        <MappingFragment StoreEntitySet="CS_BNS_UNIT">
+          <ScalarProperty Name="power" ColumnName="power" />
+          <ScalarProperty Name="states" ColumnName="states" />
+          <ScalarProperty Name="unit_id" ColumnName="unit_id" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

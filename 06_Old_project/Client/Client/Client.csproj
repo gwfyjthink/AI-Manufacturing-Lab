@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{49D8A5DE-90B7-423D-83AE-A32120022119}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Client</RootNamespace>
+    <AssemblyName>Client</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.9\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.UI, Version=3.3.0.2824, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Emgu.CV.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.UI.GL, Version=3.3.0.2824, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Emgu.CV.UI.GL.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.World, Version=3.3.0.2824, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Emgu.CV.World.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.2.10, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.3.2\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="NPOI, Version=2.5.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.5\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.5.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.5\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.5\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.5.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.5\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Serialization" />
+    <Reference Include="ZedGraph, Version=5.1.5.28844, Culture=neutral, PublicKeyToken=02a83cbd123fcd60, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\ZedGraph.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ComboBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="E_设备_数据_电量.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="E_设备_数据_电量.Designer.cs">
+      <DependentUpon>E_设备_数据_电量.cs</DependentUpon>
+    </Compile>
+    <Compile Include="E_设备_资料.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="E_设备_资料.Designer.cs">
+      <DependentUpon>E_设备_资料.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_APP显示条.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_APP显示条.Designer.cs">
+      <DependentUpon>C_APP显示条.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_历史数据.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_历史数据.Designer.cs">
+      <DependentUpon>C_历史数据.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_区域.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_区域.Designer.cs">
+      <DependentUpon>C_区域.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_App区域和设备.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_App区域和设备.Designer.cs">
+      <DependentUpon>C_App区域和设备.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_节点配置.Designer.cs">
+      <DependentUpon>C_资料处理.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_APP_设备显示.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_APP_设备显示.Designer.cs">
+      <DependentUpon>C_APP_设备显示.cs</DependentUpon>
+    </Compile>
+    <Compile Include="E_设备_数据.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="E_设备_数据.Designer.cs">
+      <DependentUpon>E_设备_数据.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_设备.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_设备.Designer.cs">
+      <DependentUpon>C_设备.cs</DependentUpon>
+    </Compile>
+    <Compile Include="D_设备品牌_显示.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="D_设备品牌_显示.Designer.cs">
+      <DependentUpon>D_设备品牌_显示.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_设备品牌_显示.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_设备品牌_显示.Designer.cs">
+      <DependentUpon>C_设备品牌_显示.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_设备品牌_V2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_设备品牌_V2.Designer.cs">
+      <DependentUpon>C_设备品牌_V2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_设备品牌.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_设备品牌.Designer.cs">
+      <DependentUpon>C_设备品牌.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_网关.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_网关.Designer.cs">
+      <DependentUpon>C_网关.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_节点.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="C_节点.Designer.cs">
+      <DependentUpon>C_节点.cs</DependentUpon>
+    </Compile>
+    <Compile Include="C_资料处理.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DataTimeUtil.cs" />
+    <Compile Include="FtpHelper.cs" />
+    <Compile Include="ListItem.cs" />
+    <Compile Include="Logger.cs" />
+    <Compile Include="LogType.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm_Tree.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm_Tree.Designer.cs">
+      <DependentUpon>MainForm_Tree.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SQLHelper.cs" />
+    <Compile Include="D_值映射.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="D_值映射.Designer.cs">
+      <DependentUpon>D_值映射.cs</DependentUpon>
+    </Compile>
+    <Compile Include="S_值映射.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="S_值映射.Designer.cs">
+      <DependentUpon>S_值映射.cs</DependentUpon>
+    </Compile>
+    <Compile Include="WebAPIHelp.cs" />
+    <Compile Include="ZipHelper.cs" />
+    <Compile Include="客户端名词.cs" />
+    <Compile Include="开关设备控制窗口.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="开关设备控制窗口.Designer.cs">
+      <DependentUpon>开关设备控制窗口.cs</DependentUpon>
+    </Compile>
+    <Compile Include="客户端设置窗口.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客户端设置窗口.Designer.cs">
+      <DependentUpon>客户端设置窗口.cs</DependentUpon>
+    </Compile>
+    <Compile Include="客户端主窗口.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客户端主窗口.Designer.cs">
+      <DependentUpon>客户端主窗口.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="E_设备_数据_电量.resx">
+      <DependentUpon>E_设备_数据_电量.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="E_设备_资料.resx">
+      <DependentUpon>E_设备_资料.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_APP显示条.resx">
+      <DependentUpon>C_APP显示条.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_历史数据.resx">
+      <DependentUpon>C_历史数据.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_区域.resx">
+      <DependentUpon>C_区域.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_App区域和设备.resx">
+      <DependentUpon>C_App区域和设备.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_APP_设备显示.resx">
+      <DependentUpon>C_APP_设备显示.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="E_设备_数据.resx">
+      <DependentUpon>E_设备_数据.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_设备.resx">
+      <DependentUpon>C_设备.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="D_设备品牌_显示.resx">
+      <DependentUpon>D_设备品牌_显示.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_设备品牌_显示.resx">
+      <DependentUpon>C_设备品牌_显示.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_设备品牌_V2.resx">
+      <DependentUpon>C_设备品牌_V2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_设备品牌.resx">
+      <DependentUpon>C_设备品牌.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_网关.resx">
+      <DependentUpon>C_网关.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_节点.resx">
+      <DependentUpon>C_节点.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C_资料处理.resx">
+      <DependentUpon>C_资料处理.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="D_值映射.resx">
+      <DependentUpon>D_值映射.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm_Tree.resx">
+      <DependentUpon>MainForm_Tree.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="S_值映射.resx">
+      <DependentUpon>S_值映射.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="开关设备控制窗口.resx">
+      <DependentUpon>开关设备控制窗口.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客户端设置窗口.resx">
+      <DependentUpon>客户端设置窗口.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客户端主窗口.resx">
+      <DependentUpon>客户端主窗口.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\COMMON_LIB\COMMON_LIB.csproj">
+      <Project>{6b72d06a-9d8d-4e45-be09-1283d143d8ac}</Project>
+      <Name>COMMON_LIB</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

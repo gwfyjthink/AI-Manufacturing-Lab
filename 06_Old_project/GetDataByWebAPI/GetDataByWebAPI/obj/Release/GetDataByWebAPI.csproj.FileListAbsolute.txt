@@ -1,0 +1,9 @@
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\bin\Release\GetDataByWebAPI.exe.config
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\bin\Release\GetDataByWebAPI.exe
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\bin\Release\GetDataByWebAPI.pdb
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\bin\Release\Newtonsoft.Json.dll
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\obj\Release\GetDataByWebAPI.csproj.CoreCompileInputs.cache
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\obj\Release\GetDataByWebAPI.csproj.CopyComplete
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\obj\Release\GetDataByWebAPI.exe
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\obj\Release\GetDataByWebAPI.pdb
+D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\obj\Release\GetDataByWebAPI.csprojAssemblyReference.cache

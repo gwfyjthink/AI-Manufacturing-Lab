@@ -1,0 +1,36 @@
+﻿正在安装程序集“D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe”。
+受影响的参数是:
+   assemblypath = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe
+   logfile = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog
+正在安装服务 DealDataForKuaigeService...
+已成功安装服务 DealDataForKuaigeService。
+正在日志 Application 中创建 EventLog 源 DealDataForKuaigeService...
+查看日志文件的内容以获得 D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe 程序集的进度。
+该文件位于 D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog。
+正在提交程序集“D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe”。
+受影响的参数是:
+   logtoconsole = 
+   logfile = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog
+   assemblypath = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe
+正在卸载程序集“D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe”。
+受影响的参数是:
+   assemblypath = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe
+   logfile = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog
+正在移除 EventLog 源 DealDataForKuaigeService。
+正在从系统中移除服务 DealDataForKuaigeService...
+已成功地从系统中移除服务 DealDataForKuaigeService。
+尝试停止服务 DealDataForKuaigeService。
+正在安装程序集“D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe”。
+受影响的参数是:
+   assemblypath = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe
+   logfile = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog
+正在安装服务 DealDataForKuaigeService...
+已成功安装服务 DealDataForKuaigeService。
+正在日志 Application 中创建 EventLog 源 DealDataForKuaigeService...
+查看日志文件的内容以获得 D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe 程序集的进度。
+该文件位于 D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog。
+正在提交程序集“D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe”。
+受影响的参数是:
+   logtoconsole = 
+   logfile = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.InstallLog
+   assemblypath = D:\PersonIssue2\物联网\Source\DealDataForKuaigeService\ServiceManageForm\bin\Debug\DealDataForKuaigeService.exe

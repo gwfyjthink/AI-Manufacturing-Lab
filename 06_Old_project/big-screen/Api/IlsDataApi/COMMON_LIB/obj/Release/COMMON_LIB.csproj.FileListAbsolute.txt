@@ -1,0 +1,12 @@
+C:\C#\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\COMMON_LIB.dll
+C:\C#\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\COMMON_LIB.pdb
+C:\C#\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\MySql.Data.dll
+C:\C#\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.dll
+C:\C#\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.pdb
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\COMMON_LIB.dll
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\COMMON_LIB.pdb
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\bin\Release\MySql.Data.dll
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.csprojAssemblyReference.cache
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.csproj.CopyComplete
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.dll
+D:\C#\IlsDataApi\IlsDataApi\IlsDataApi\COMMON_LIB\obj\Release\COMMON_LIB.pdb

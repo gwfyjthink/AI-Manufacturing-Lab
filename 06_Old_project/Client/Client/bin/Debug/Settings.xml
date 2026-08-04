@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configration>
+  <Path>
+    <LogFolder>D:\log\</LogFolder>
+  </Path>
+  <API>
+    <ModbusWrite>http://47.103.45.129/api/gateway.Control/modbusWrite</ModbusWrite>  
+    <RelayApi>http://47.103.45.129/api/gateway.Control/relayControl</RelayApi> 
+    <NodeInfoApi>http://47.103.45.129/api/data.Node/info</NodeInfoApi> 
+  </API>
+
+</configration>

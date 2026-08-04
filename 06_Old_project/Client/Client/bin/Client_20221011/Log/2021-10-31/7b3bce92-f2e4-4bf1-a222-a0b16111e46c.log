@@ -1,0 +1,52 @@
+12:20:43: Information: Start5
+12:21:33: Error: Exception: Exception
+               Message: Invalid object name 'SHILIAN_LOCATION_V5'.
+               Source: Client
+               StackTrace:    在 Client.SQLHelper.Query(String SQLString)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:23:14: Information: Start5
+12:24:13: Error: Exception: ArgumentException
+               Message: Accessed JObject values with invalid key value: 0. Object property name expected.
+               Source: Newtonsoft.Json
+               StackTrace:    在 Newtonsoft.Json.Linq.JObject.get_Item(Object key)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:24:25: Information: Start5
+12:24:55: Error: Exception: ArgumentException
+               Message: Accessed JObject values with invalid key value: 0. Object property name expected.
+               Source: Newtonsoft.Json
+               StackTrace:    在 Newtonsoft.Json.Linq.JObject.get_Item(Object key)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:25:59: Information: Start5
+12:26:20: Error: Exception: SqlException
+               Message: Incorrect syntax near ' of null"}'.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 Client.SQLHelper.ExecuteSql(String SQLString)
+   在 Client.C_资料处理.DBLog(String type, String content)
+   在 Client.C_资料处理.HttpGetDevicev5History(String url, String apiKey, String id, String QueryDeviceid, String strBegin, String strEnd)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:26:28: Information: Start5
+12:26:30: Error: Exception: SqlException
+               Message: Incorrect syntax near ' of null"}'.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 Client.SQLHelper.ExecuteSql(String SQLString)
+   在 Client.C_资料处理.DBLog(String type, String content)
+   在 Client.C_资料处理.HttpGetDevicev5History(String url, String apiKey, String id, String QueryDeviceid, String strBegin, String strEnd)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:26:40: Information: Start5
+12:33:27: Error: Exception: NullReferenceException
+               Message: 未将对象引用设置到对象的实例。
+               Source: Client
+               StackTrace:    在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:33:32: Error: Exception: SqlException
+               Message: Incorrect syntax near ')'.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 Client.SQLHelper.ExecuteSql(String SQLString)
+   在 Client.C_资料处理.GetDataV5(String strBegin, String strEnd)
+
+12:33:41: Information: Start5

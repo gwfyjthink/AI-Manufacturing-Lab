@@ -1,0 +1,8 @@
+10:58:49: Information: Start
+10:59:22: Error: Exception: WebException
+               Message: 未能解析此远程名称: 'ecrepo.myds.me'
+               Source: System
+               StackTrace:    在 System.Net.HttpWebRequest.GetResponse()
+   在 GetDataByWebAPI.Program.HttpGetLocation(String url, String apiKey) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 135
+   在 GetDataByWebAPI.Program.Main(String[] args) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 24
+

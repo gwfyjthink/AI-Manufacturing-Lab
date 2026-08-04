@@ -1,0 +1,61 @@
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.deps.json
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.json
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.dev.json
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.dll
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.pdb
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\SQLServerDAL.dll
+D:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\SQLServerDAL.pdb
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csprojResolveAssemblyReference.cache
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CoreCompileInputs.cache
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfoInputs.cache
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfo.cs
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.dll
+D:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.pdb
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.deps.json
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.json
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.dev.json
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.dll
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.pdb
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\SQLServerDAL.dll
+E:\project\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\SQLServerDAL.pdb
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csprojAssemblyReference.cache
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CoreCompileInputs.cache
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfoInputs.cache
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfo.cs
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CopyComplete
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.dll
+E:\project\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.pdb
+E:\project\MqttTest - 副本\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.deps.json
+E:\project\MqttTest - 副本\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.json
+E:\project\MqttTest - 副本\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.dev.json
+E:\project\MqttTest - 副本\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.dll
+E:\project\MqttTest - 副本\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.pdb
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CoreCompileInputs.cache
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfoInputs.cache
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfo.cs
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.dll
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.pdb
+E:\project\MqttTest - 副本\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csprojAssemblyReference.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.deps.json
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.json
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.dev.json
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.pdb
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csprojAssemblyReference.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.dll
+C:\Users\Administrator\Desktop\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.deps.json
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.json
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.runtimeconfig.dev.json
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\bin\Debug\netcoreapp2.0\MqttServerTest.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csprojAssemblyReference.cache
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfoInputs.cache
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.AssemblyInfo.cs
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.csproj.CoreCompileInputs.cache
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.dll
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.pdb
+D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\obj\Debug\netcoreapp2.0\MqttServerTest.genruntimeconfig.cache

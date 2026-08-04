@@ -1,0 +1,89 @@
+D:\ideasoo\codelib\Code\MatchStatic\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+D:\ideasoo\codelib\Code\MatchStatic\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+D:\ideasoo\codelib\Code\MatchStatic\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+D:\ideasoo\codelib\Code\MatchStatic\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic\MatchStatic\COMMON_LIB\obj\x86\Debug\ResolveAssemblyReference.cache
+F:\ideasoo\Code\MatchStatic\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+G:\MatchStatic_3\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+G:\MatchStatic_3\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+G:\MatchStatic_3\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+G:\MatchStatic_3\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3_Touch\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3_Touch\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3_Touch\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3_Touch\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3_Touch\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\bin\x86\Debug\MySql.Data.dll
+F:\ideasoo\Code\MatchStatic_3_Touch-Mysql\MatchStatic\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\bin\x86\Debug\COMMON_LIB.dll
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\bin\x86\Debug\COMMON_LIB.pdb
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\Program Files (x86)\AForge.NET\Framework\Samples\Imaging\FiltersDemo\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\FiltersDemo\FiltersDemo\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\FiltersDemo\FiltersDemo\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\FiltersDemo\FiltersDemo\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\FiltersDemo\FiltersDemo\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 - 副本\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 - 副本\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 - 副本\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\C#\细胞识别工具 - 副本\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 - 副本\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.2\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.2\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.2\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.2\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.2 - 副本 (2)\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.2 - 副本 (2)\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.2 - 副本 (2)\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.2 - 副本 (2)\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.2 - 副本 (2)\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\C#\细胞识别工具 v1.22\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.22\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\细胞识别工具 v1.22\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\C#\细胞识别工具 v1.22\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\细胞识别工具 v1.22\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\创冰多媒体编辑系统1.0简化版\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\体能数据生成工具\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\体能数据生成工具\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\体能数据生成工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\体能数据生成工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\体能数据生成工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojAssemblyReference.cache
+C:\C#\体能数据生成工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csproj.CoreCompileInputs.cache
+C:\C#\体能数据生成工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csproj.CopyComplete
+C:\C#\体能数据生成工具 - 副本 (2)\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\体能数据生成工具 - 副本 (2)\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\体能数据生成工具 - 副本 (2)\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\体能数据生成工具 - 副本 (2)\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\赛事集锦剪辑工具\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+C:\C#\赛事集锦剪辑工具\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+C:\C#\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+C:\C#\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb
+C:\C#\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojResolveAssemblyReference.cache
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\bin\Debug\COMMON_LIB.dll
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\bin\Debug\COMMON_LIB.pdb
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csprojAssemblyReference.cache
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.csproj.CopyComplete
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.dll
+E:\赛事集锦剪辑工具\赛事集锦剪辑工具\COMMON_LIB\obj\x86\Debug\COMMON_LIB.pdb

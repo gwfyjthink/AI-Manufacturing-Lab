@@ -1,0 +1,3 @@
+is_global = true
+build_property.RootNamespace = MqttServerTest
+build_property.ProjectDir = D:\PersonIssue2\物联网\Source\doNetMqttTest\MqttTest\MqttServerTest\

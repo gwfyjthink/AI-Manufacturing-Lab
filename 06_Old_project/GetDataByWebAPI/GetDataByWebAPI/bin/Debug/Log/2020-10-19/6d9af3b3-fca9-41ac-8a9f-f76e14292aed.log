@@ -1,0 +1,8 @@
+08:55:37: Information: Start
+08:55:38: Error: Exception: SqlException
+               Message: Cannot insert the value NULL into column 'city', table 'YuanYi.dbo.SHILIAN_LOCATION'; column does not allow nulls. INSERT fails.
+The statement has been terminated.
+               Source: .Net SqlClient Data Provider
+               StackTrace:    在 GetDataByWebAPI.DbHelperSQL.ExecuteSql(String SQLString) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\DbHelperSQL.cs:行号 147
+   在 GetDataByWebAPI.Program.Main(String[] args) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 63
+

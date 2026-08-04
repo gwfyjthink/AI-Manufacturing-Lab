@@ -1,0 +1,6 @@
+03:09:58: Information: Start
+03:09:59: Error: Exception: NullReferenceException
+               Message: 未将对象引用设置到对象的实例。
+               Source: GetDataByWebAPI
+               StackTrace:    在 GetDataByWebAPI.Program.Main(String[] args) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 37
+

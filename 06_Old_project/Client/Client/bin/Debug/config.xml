@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configration>
+  <QueueServer>
+    <IP>http://nqueue.meritibms.cn</IP>
+    <User>101</User>
+    <Password>123</Password>
+    <Unit>智能排队叫号管理系统</Unit>
+    <UnitCode>M</UnitCode>
+    <Department>税务受理大厅</Department>
+    <DepartmentCode>M002</DepartmentCode>
+    <Window>2号工位</Window>
+    <WindowCode>202</WindowCode>
+    <AutoLogin>true</AutoLogin>
+    <TrainingInterval>9</TrainingInterval>
+    <CallInterval>9</CallInterval>
+  </QueueServer>
+  <FtpServer>
+    <IP>47.97.100.113</IP>
+    <User>ftp-test</User>
+    <Password>6yhnmju7</Password>
+  </FtpServer>
+</configration>

@@ -1,0 +1,8 @@
+08:48:19: Information: Start
+08:49:39: Error: Exception: ArgumentException
+               Message: 列“city”不属于表 。
+               Source: System.Data
+               StackTrace:    在 System.Data.DataRow.GetDataColumn(String columnName)
+   在 System.Data.DataRow.get_Item(String columnName)
+   在 GetDataByWebAPI.Program.Main(String[] args) 位置 D:\PersonIssue2\物联网\GetDataByWebAPI\GetDataByWebAPI\Program.cs:行号 48
+
