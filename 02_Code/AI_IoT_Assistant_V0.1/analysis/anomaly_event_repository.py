@@ -3,12 +3,14 @@
 import csv
 import errno
 import os
+import re
 import tempfile
 import threading
 import time
+import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from analysis.anomaly_event_model import AnomalyEvent
 
@@ -17,6 +19,7 @@ DATA_DIR = "data"
 EVENT_FILE = os.path.join(DATA_DIR, "anomaly_events.csv")
 LOCK_TIMEOUT_SECONDS = 10.0
 LOCK_RETRY_SECONDS = 0.05
+MAX_DIAGNOSIS_ATTEMPTS = 3
 
 BASE_FIELDNAMES = [
     "event_id", "device_id", "start_time", "end_time",
@@ -55,10 +58,38 @@ class UpdateResult:
     event: AnomalyEvent | None
     expected_revision: int
     current_revision: int | None
+    reason: str = ""
 
     @property
     def updated(self):
         return self.status == "updated"
+
+
+@dataclass(frozen=True)
+class ClaimResult:
+    status: str
+    event: AnomalyEvent | None
+    expected_revision: int
+    current_revision: int | None
+    claim_token: int | None = None
+    reason: str = ""
+
+    @property
+    def claimed(self):
+        return self.status == "claimed"
+
+
+@dataclass(frozen=True)
+class LeaseResult:
+    status: str
+    event: AnomalyEvent | None
+    expected_revision: int
+    current_revision: int | None
+    reason: str = ""
+
+    @property
+    def renewed(self):
+        return self.status == "renewed"
 
 
 _registry_guard = threading.Lock()
@@ -220,6 +251,99 @@ def _validate_event_id(event_id):
     return True
 
 
+def _validate_expected_revision(expected_revision):
+    if (
+        isinstance(expected_revision, bool)
+        or not isinstance(expected_revision, int)
+        or expected_revision < 1
+    ):
+        raise ValueError("expected_revision must be a positive integer.")
+
+
+def _validate_request_id(request_id):
+    if not isinstance(request_id, str):
+        raise ValueError("request_id must be a canonical lowercase UUID4 string.")
+    try:
+        parsed = uuid.UUID(request_id)
+    except (ValueError, AttributeError) as exc:
+        raise ValueError("request_id must be a canonical lowercase UUID4 string.") from exc
+    if str(parsed) != request_id or parsed.version != 4:
+        raise ValueError("request_id must be a canonical lowercase UUID4 string.")
+
+
+def _validate_worker_id(worker_id):
+    if not isinstance(worker_id, str) or not worker_id.strip() or worker_id != worker_id.strip():
+        raise ValueError("worker_id must be a non-empty string without surrounding spaces.")
+
+
+def _utc_datetime(value, name):
+    if not isinstance(value, datetime):
+        raise ValueError(f"{name} must be a timezone-aware UTC datetime.")
+    if value.tzinfo is None or value.utcoffset() != timedelta(0):
+        raise ValueError(f"{name} must be a timezone-aware UTC datetime.")
+    return value.astimezone(timezone.utc)
+
+
+def _locked_utc_now(now):
+    """Resolve the CAS time only after the repository sidecar lock is held.
+
+    A fixed aware datetime remains supported for Phase 1 compatibility and
+    deterministic unit tests. Production callers pass a zero-argument
+    provider, which is invoked inside the critical section.
+    """
+    value = now() if callable(now) else now
+    return _utc_datetime(value, "now")
+
+
+def _stored_utc_datetime(value, name="diagnosis_lease_until"):
+    if isinstance(value, datetime):
+        return _utc_datetime(value, name)
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise RepositorySchemaError(f"Invalid {name} timestamp in Event CSV.") from exc
+    try:
+        return _utc_datetime(parsed, name)
+    except ValueError as exc:
+        raise RepositorySchemaError(f"Invalid {name} timestamp in Event CSV.") from exc
+
+
+def _utc_text(value):
+    return _utc_datetime(value, "timestamp").isoformat()
+
+
+def _validate_report_reference(request_id, report_ref):
+    prefix = f"reports/diagnosis/{request_id}/"
+    if not isinstance(report_ref, str) or not report_ref.startswith(prefix):
+        raise ValueError("report must be a canonical request-scoped report reference.")
+    digest = report_ref[len(prefix):]
+    if not re.fullmatch(r"[0-9a-f]{64}\.md", digest):
+        raise ValueError("report must contain a lowercase SHA-256 content address.")
+
+
+def _validate_running_claim(current, request_id, claim_token, worker_id):
+    if current.process_status == "Closed":
+        return "closed", "Event is Closed."
+    if current.diagnosis_status != "Running":
+        return "not_running", "Diagnosis is not Running."
+    if current.diagnosis_request_id != request_id:
+        return "stale_claim", "request_id does not match the current diagnosis claim."
+    if current.diagnosis_claim_token != claim_token:
+        return "stale_claim", "claim_token does not match the current diagnosis claim."
+    if current.diagnosis_worker_id != worker_id:
+        return "stale_claim", "worker_id does not match the current diagnosis claim."
+    return "ok", ""
+
+
+def _write_replacement_unlocked(events, index, event):
+    updated = dict_to_anomaly_event(event.to_dict())
+    events[index] = updated
+    _atomic_write_rows([item.to_dict() for item in events])
+    return updated
+
+
 def _load_events_unlocked():
     _initialize_event_file_unlocked()
     with open(EVENT_FILE, "r", newline="", encoding="utf-8-sig") as file:
@@ -268,8 +392,7 @@ def update_event(event, *, expected_revision):
     if not isinstance(event, AnomalyEvent):
         raise TypeError("event must be an AnomalyEvent object.")
     _validate_event_id(event.event_id)
-    if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 1:
-        raise ValueError("expected_revision must be a positive integer.")
+    _validate_expected_revision(expected_revision)
     if event.revision != expected_revision:
         raise ValueError("event.revision must match expected_revision.")
     with _repository_lock():
@@ -283,9 +406,356 @@ def update_event(event, *, expected_revision):
         if current.revision != expected_revision:
             return UpdateResult("revision_conflict", current, expected_revision, current.revision)
         updated = dict_to_anomaly_event(event.to_dict())
+        if current.process_status == "Closed":
+            return UpdateResult("closed", current, expected_revision, current.revision,
+                                "Closed Events cannot be modified.")
+        if updated.process_status == "Closed" and current.diagnosis_status == "Running":
+            return UpdateResult("diagnosis_running", current, expected_revision,
+                                current.revision, "An active diagnosis prevents Event closure.")
         updated.revision = current.revision + 1
         events[indexes[0]] = updated
         _atomic_write_rows([item.to_dict() for item in events])
+        return UpdateResult("updated", updated, expected_revision, updated.revision)
+
+
+def claim_diagnosis(
+    event_id, *, expected_revision, request_id, worker_id, now, lease_until, retry=False
+):
+    """Atomically claim a Pending Event or explicitly retried Failed Event."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    _validate_worker_id(worker_id)
+    if not isinstance(retry, bool):
+        raise ValueError("retry must be a boolean.")
+    lease_until = _utc_datetime(lease_until, "lease_until")
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return ClaimResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        if current.process_status == "Closed":
+            return ClaimResult("closed", current, expected_revision, current.revision)
+        if lease_until <= now:
+            return ClaimResult("invalid_lease", current, expected_revision, current.revision,
+                               reason="A new claim lease_until must be later than now.")
+
+        # Same-request replay is read-only and cannot revive an expired claim.
+        if current.diagnosis_status == "Running":
+            stored_lease = _stored_utc_datetime(current.diagnosis_lease_until)
+            if stored_lease is None or now >= stored_lease:
+                return ClaimResult("lease_expired", current, expected_revision,
+                                   current.revision, current.diagnosis_claim_token)
+            if current.diagnosis_request_id == request_id:
+                if current.diagnosis_worker_id != worker_id:
+                    return ClaimResult(
+                        "stale_claim", current, expected_revision, current.revision,
+                        current.diagnosis_claim_token,
+                        "The request is owned by a different worker.",
+                    )
+                return ClaimResult("already_claimed", current, expected_revision,
+                                   current.revision, current.diagnosis_claim_token)
+            return ClaimResult("already_running", current, expected_revision,
+                               current.revision, current.diagnosis_claim_token)
+
+        if current.revision != expected_revision:
+            return ClaimResult("revision_conflict", current, expected_revision,
+                               current.revision)
+        if current.diagnosis_attempts >= MAX_DIAGNOSIS_ATTEMPTS:
+            return ClaimResult("attempt_limit", current, expected_revision,
+                               current.revision)
+        if current.diagnosis_status == "Failed":
+            if not retry:
+                return ClaimResult("retry_required", current, expected_revision,
+                                   current.revision)
+            if current.diagnosis_request_id == request_id:
+                return ClaimResult("request_reuse", current, expected_revision,
+                                   current.revision,
+                                   reason="A retry must use a new request_id.")
+        elif current.diagnosis_status != "Pending":
+            return ClaimResult("invalid_state", current, expected_revision,
+                               current.revision)
+        elif retry:
+            return ClaimResult("invalid_state", current, expected_revision,
+                               current.revision,
+                               reason="retry=True is only valid for a Failed Event.")
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_status = "Running"
+        updated.diagnosis_attempts = current.diagnosis_attempts + 1
+        updated.diagnosis_error = ""
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.diagnosis_request_id = request_id
+        updated.diagnosis_worker_id = worker_id
+        updated.diagnosis_lease_until = _utc_text(lease_until)
+        updated.diagnosis_claim_token = current.diagnosis_claim_token + 1
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
+        return ClaimResult("claimed", updated, expected_revision, updated.revision,
+                           updated.diagnosis_claim_token)
+
+
+def renew_diagnosis_lease(
+    event_id, *, expected_revision, request_id, claim_token, worker_id, now, lease_until
+):
+    """Extend the current unexpired claim lease without changing its token."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    _validate_worker_id(worker_id)
+    if isinstance(claim_token, bool) or not isinstance(claim_token, int) or claim_token < 1:
+        raise ValueError("claim_token must be a positive integer.")
+    lease_until = _utc_datetime(lease_until, "lease_until")
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return LeaseResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        claim_status, reason = _validate_running_claim(
+            current, request_id, claim_token, worker_id
+        )
+        if claim_status != "ok":
+            return LeaseResult(claim_status, current, expected_revision,
+                               current.revision, reason)
+        if current.revision != expected_revision:
+            return LeaseResult("revision_conflict", current, expected_revision,
+                               current.revision)
+        old_lease = _stored_utc_datetime(current.diagnosis_lease_until)
+        if old_lease is None or now >= old_lease:
+            return LeaseResult("lease_expired", current, expected_revision,
+                               current.revision)
+        if lease_until <= now:
+            return LeaseResult("invalid_lease", current, expected_revision,
+                               current.revision,
+                               "A renewed lease_until must be later than now.")
+        if lease_until <= old_lease:
+            return LeaseResult("lease_not_extended", current, expected_revision,
+                               current.revision, "A renewal must extend the existing lease.")
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_lease_until = _utc_text(lease_until)
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
+        return LeaseResult("renewed", updated, expected_revision, updated.revision)
+
+
+def recover_expired_diagnosis(
+    event_id, *, expected_revision, request_id, claim_token, now, reason
+):
+    """Mark an expired Running diagnosis as Failed/Interrupted atomically."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    if isinstance(claim_token, bool) or not isinstance(claim_token, int) or claim_token < 1:
+        raise ValueError("claim_token must be a positive integer.")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("reason must be a non-empty string.")
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return UpdateResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        if current.process_status == "Closed":
+            return UpdateResult("closed", current, expected_revision, current.revision)
+        claim_status, detail = _validate_running_claim(
+            current, request_id, claim_token, current.diagnosis_worker_id
+        )
+        if claim_status != "ok":
+            return UpdateResult(claim_status, current, expected_revision,
+                                current.revision, detail)
+        if current.revision != expected_revision:
+            return UpdateResult("revision_conflict", current, expected_revision,
+                                current.revision)
+        old_lease = _stored_utc_datetime(current.diagnosis_lease_until)
+        if old_lease is None or now < old_lease:
+            return UpdateResult("lease_active", current, expected_revision,
+                                current.revision)
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_status = "Failed"
+        updated.diagnosis_error = reason.strip()
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.diagnosis_worker_id = ""
+        updated.diagnosis_lease_until = ""
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
+        return UpdateResult("updated", updated, expected_revision, updated.revision)
+
+
+def adopt_candidate_commit(
+    event_id, *, expected_revision, request_id, expired_claim_token,
+    recovery_worker_id, now, lease_until
+):
+    """Fence an expired claim and authorize a recovery worker to commit its candidate."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    _validate_worker_id(recovery_worker_id)
+    if (
+        isinstance(expired_claim_token, bool)
+        or not isinstance(expired_claim_token, int)
+        or expired_claim_token < 1
+    ):
+        raise ValueError("expired_claim_token must be a positive integer.")
+    lease_until = _utc_datetime(lease_until, "lease_until")
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return ClaimResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        if current.process_status == "Closed":
+            return ClaimResult("closed", current, expected_revision, current.revision,
+                               current.diagnosis_claim_token)
+        if current.revision != expected_revision:
+            return ClaimResult("revision_conflict", current, expected_revision,
+                               current.revision, current.diagnosis_claim_token)
+        claim_status, reason = _validate_running_claim(
+            current, request_id, expired_claim_token, current.diagnosis_worker_id
+        )
+        if claim_status != "ok":
+            return ClaimResult(claim_status, current, expected_revision,
+                               current.revision, current.diagnosis_claim_token, reason)
+        old_lease = _stored_utc_datetime(current.diagnosis_lease_until)
+        if old_lease is None or now < old_lease:
+            return ClaimResult("lease_active", current, expected_revision,
+                               current.revision, current.diagnosis_claim_token)
+        if lease_until <= now:
+            return ClaimResult("invalid_lease", current, expected_revision,
+                               current.revision, current.diagnosis_claim_token,
+                               "A recovery lease_until must be later than now.")
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_worker_id = recovery_worker_id
+        updated.diagnosis_lease_until = _utc_text(lease_until)
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.diagnosis_claim_token = current.diagnosis_claim_token + 1
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
+        return ClaimResult("adopted", updated, expected_revision, updated.revision,
+                           updated.diagnosis_claim_token)
+
+
+def commit_diagnosis(
+    event_id, *, expected_revision, request_id, claim_token, worker_id, now, result_fields
+):
+    """Commit a validated candidate projection under the current live fencing claim."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    _validate_worker_id(worker_id)
+    if isinstance(claim_token, bool) or not isinstance(claim_token, int) or claim_token < 1:
+        raise ValueError("claim_token must be a positive integer.")
+    if not isinstance(result_fields, dict):
+        raise TypeError("result_fields must be a dictionary.")
+    if set(result_fields) != {"report"}:
+        raise ValueError("result_fields must contain only the validated report reference.")
+    report = result_fields["report"]
+    if not isinstance(report, str) or not report.strip():
+        raise ValueError("The report reference must be a non-empty string.")
+    _validate_report_reference(request_id, report)
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return UpdateResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        claim_status, reason = _validate_running_claim(
+            current, request_id, claim_token, worker_id
+        )
+        if claim_status != "ok":
+            return UpdateResult(claim_status, current, expected_revision,
+                                current.revision, reason)
+        if current.revision != expected_revision:
+            return UpdateResult("revision_conflict", current, expected_revision,
+                                current.revision)
+        lease_until = _stored_utc_datetime(current.diagnosis_lease_until)
+        if lease_until is None or now >= lease_until:
+            return UpdateResult("lease_expired", current, expected_revision,
+                                current.revision)
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_status = "Success"
+        updated.report = report
+        updated.diagnosis_error = ""
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.diagnosis_lease_until = ""
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
+        return UpdateResult("updated", updated, expected_revision, updated.revision)
+
+
+def fail_diagnosis(
+    event_id, *, expected_revision, request_id, claim_token, worker_id, now,
+    error_code, error_message
+):
+    """Persist a fenced Worker failure while its claim lease is still valid."""
+    _validate_event_id(event_id)
+    _validate_expected_revision(expected_revision)
+    _validate_request_id(request_id)
+    _validate_worker_id(worker_id)
+    if isinstance(claim_token, bool) or not isinstance(claim_token, int) or claim_token < 1:
+        raise ValueError("claim_token must be a positive integer.")
+    if not isinstance(error_code, str) or not error_code.strip():
+        raise ValueError("error_code must be a non-empty string.")
+    if not isinstance(error_message, str) or not error_message.strip():
+        raise ValueError("error_message must be a non-empty string.")
+
+    with _repository_lock():
+        now = _locked_utc_now(now)
+        events = _load_events_unlocked()
+        indexes = [i for i, item in enumerate(events) if item.event_id == event_id]
+        if not indexes:
+            return UpdateResult("not_found", None, expected_revision, None)
+        if len(indexes) != 1:
+            raise ValueError(f"Duplicate anomaly event ID found: {event_id}")
+        current = events[indexes[0]]
+        claim_status, reason = _validate_running_claim(
+            current, request_id, claim_token, worker_id
+        )
+        if claim_status != "ok":
+            return UpdateResult(claim_status, current, expected_revision,
+                                current.revision, reason)
+        if current.revision != expected_revision:
+            return UpdateResult("revision_conflict", current, expected_revision,
+                                current.revision)
+        lease_until = _stored_utc_datetime(current.diagnosis_lease_until)
+        if lease_until is None or now >= lease_until:
+            return UpdateResult("lease_expired", current, expected_revision,
+                                current.revision)
+
+        updated = dict_to_anomaly_event(current.to_dict())
+        updated.diagnosis_status = "Failed"
+        updated.diagnosis_error = f"{error_code.strip()}: {error_message.strip()}"
+        updated.diagnosis_updated_at = _utc_text(now)
+        updated.diagnosis_worker_id = ""
+        updated.diagnosis_lease_until = ""
+        updated.revision = current.revision + 1
+        updated = _write_replacement_unlocked(events, indexes[0], updated)
         return UpdateResult("updated", updated, expected_revision, updated.revision)
 
 

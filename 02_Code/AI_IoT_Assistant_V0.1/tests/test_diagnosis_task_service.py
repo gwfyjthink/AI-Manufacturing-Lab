@@ -399,19 +399,38 @@ os._exit(17)
     def test_startup_rebuilds_journal_state_without_recovery(self):
         request_id = str(uuid.uuid4())
         self.journal.accept(request_id, "EVT-REPLAY", {"source": "prior"})
+        claim_intent = self.journal.append_transition(
+            "ClaimIntent", request_id=request_id, event_id="EVT-REPLAY",
+            transition_id=str(uuid.uuid4()), payload={
+                "expected_revision": 1, "worker_id": "worker-replay",
+                "lease_until": "2026-12-29T08:01:00Z",
+            },
+        )
+        self.journal.append_transition(
+            "Claimed", request_id=request_id, event_id="EVT-REPLAY",
+            transition_id=str(uuid.uuid4()), payload={
+                "claim_token": 1, "expected_revision": 1, "projected_revision": 2,
+                "worker_id": "worker-replay", "lease_until": "2026-12-29T08:01:00Z",
+                "source_intent_id": claim_intent.record.transition_id,
+            },
+        )
         self.journal.append_transition(
             "CandidateReady",
             request_id=request_id,
             event_id="EVT-REPLAY",
             transition_id=str(uuid.uuid4()),
-            payload={"artifact_ref": "candidate/test.json"},
+            payload={
+                "candidate_ref": f"{request_id}/producer-1/{'a' * 64}.json",
+                "candidate_sha256": "a" * 64,
+                "producer_claim_token": 1,
+            },
         )
         address = self._start()
         task = self.service.startup_tasks[request_id]
         self.assertEqual(task.status, "CandidateReady")
         self.assertEqual(task.event_id, "EVT-REPLAY")
         self.assertEqual(address.host, "127.0.0.1")
-        self.assertEqual(len(self.journal.replay().records), 2)
+        self.assertEqual(len(self.journal.replay().records), 4)
 
     def test_address_client_rejects_non_loopback_host(self):
         with self.assertRaises(ValueError):

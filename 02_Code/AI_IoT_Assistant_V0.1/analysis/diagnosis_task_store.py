@@ -50,11 +50,40 @@ TASK_STATUS_BY_EVENT = {
     "FailureIntent": "FailurePending",
     "Failed": "Failed",
     "RecoveryIntent": "RecoveryPending",
-    "Recovered": "Recovered",
+    # A successful candidate adoption acknowledges a fresh Running claim.
+    "Recovered": "Running",
     "ClosedConflict": "ClosedConflict",
     "Superseded": "Superseded",
     "ProjectionConfirmed": "ProjectionConfirmed",
 }
+
+_ALLOWED_TRANSITIONS = {
+    "Accepted": frozenset({"ClaimIntent"}),
+    "ClaimPending": frozenset({"Claimed", "ClosedConflict", "Superseded"}),
+    "Running": frozenset({"RenewIntent", "CandidateReady", "RecoveryIntent", "FailureIntent", "ClosedConflict", "Superseded"}),
+    "RenewPending": frozenset({"Renewed", "ClosedConflict", "Superseded"}),
+    "CandidateReady": frozenset({"CommitIntent", "RecoveryIntent", "FailureIntent", "ClosedConflict", "Superseded"}),
+    # Candidate-integrity failure is the one conditional FailureIntent allowed
+    # after CommitIntent. Its payload is checked in _validate_event_transition.
+    "CommitPending": frozenset({"CommitConfirmed", "RecoveryIntent", "FailureIntent", "ClosedConflict", "Superseded"}),
+    "FailurePending": frozenset({"RecoveryIntent", "Failed", "ClosedConflict", "Superseded"}),
+    "RecoveryPending": frozenset({"RecoveryIntent", "Failed", "Recovered", "ClosedConflict", "Superseded"}),
+    "Recovered": frozenset({"CommitIntent", "RenewIntent", "FailureIntent"}),
+    "Success": frozenset({"ProjectionConfirmed"}),
+}
+
+ACK_SOURCE_TYPES = {
+    "Claimed": frozenset({"ClaimIntent"}),
+    "Renewed": frozenset({"RenewIntent"}),
+    "Recovered": frozenset({"RecoveryIntent"}),
+    "CommitConfirmed": frozenset({"CommitIntent"}),
+    "Committed": frozenset({"CommitIntent"}),  # read-only legacy replay
+    "ProjectionConfirmed": frozenset({"CommitConfirmed"}),
+}
+PENDING_INTENT_TYPES = frozenset({
+    "ClaimIntent", "RenewIntent", "CandidateReady", "CommitIntent",
+    "FailureIntent", "RecoveryIntent", "Claimed", "Renewed", "Recovered",
+})
 
 
 class TaskJournalError(RuntimeError):
@@ -222,6 +251,8 @@ class TaskJournal:
             parsed = uuid.UUID(request_id)
         except (ValueError, AttributeError) as exc:
             raise ValueError("request_id must be a valid UUID4 string.") from exc
+        if str(parsed) != request_id:
+            raise ValueError("request_id must use canonical lowercase hyphenated UUID format.")
         if parsed.version != 4:
             raise ValueError("request_id must use UUID version 4.")
         if not isinstance(event_id, str) or not event_id.strip():
@@ -232,9 +263,13 @@ class TaskJournal:
     @staticmethod
     def _validate_transition_id(transition_id):
         if not isinstance(transition_id, str) or not transition_id.strip():
-            raise ValueError("transition_id must be a non-empty string.")
-        if transition_id != transition_id.strip():
-            raise ValueError("transition_id cannot contain leading or trailing spaces.")
+            raise ValueError("transition_id must be a canonical UUID string.")
+        try:
+            parsed = uuid.UUID(transition_id)
+        except (ValueError, AttributeError) as exc:
+            raise ValueError("transition_id must be a valid UUID string.") from exc
+        if str(parsed) != transition_id:
+            raise ValueError("transition_id must use canonical lowercase hyphenated UUID format.")
 
     @staticmethod
     def _semantic_record(record):
@@ -248,6 +283,7 @@ class TaskJournal:
 
     @staticmethod
     def _build_snapshots(records):
+        TaskJournal._validate_replay_contract(records)
         by_request = {}
         accumulated_payloads = {}
         for record in records:
@@ -257,11 +293,23 @@ class TaskJournal:
                     f"request_id {record.request_id} is recorded against Event "
                     f"{previous.event_id}, not {record.event_id}."
                 )
+            if record.event_type != "Accepted":
+                prior_status = "Accepted" if previous is None else previous.status
+                allowed = _ALLOWED_TRANSITIONS.get(prior_status, frozenset())
+                if previous is not None and previous.latest_event_type == "Recovered":
+                    allowed = frozenset({"CommitIntent", "FailureIntent", "RecoveryIntent"})
+                if record.event_type not in allowed:
+                    raise JournalCorruptionError(
+                        f"Illegal Journal transition {prior_status} -> {record.event_type} "
+                        f"for request {record.request_id}."
+                    )
+                try:
+                    TaskJournal._validate_event_transition(previous, record.event_type, record.payload)
+                except JournalTransitionConflict as exc:
+                    raise JournalCorruptionError(str(exc)) from exc
             accumulated_payload = accumulated_payloads.setdefault(record.request_id, {})
             accumulated_payload.update(record.payload)
             status = TASK_STATUS_BY_EVENT[record.event_type]
-            if record.event_type == "ProjectionConfirmed" and previous is not None:
-                status = previous.status
             by_request[record.request_id] = TaskSnapshot(
                 request_id=record.request_id,
                 event_id=record.event_id,
@@ -280,6 +328,311 @@ class TaskJournal:
                 payload=dict(accumulated_payload),
             )
         return by_request
+
+    @staticmethod
+    def _validate_replay_contract(records):
+        """Validate source links and fencing facts before exposing replay state."""
+        by_transition = {}
+        prior_by_request = {}
+        recovery_intents = {}
+        acknowledged_sources = {}
+
+        for record in records:
+            prior = prior_by_request.get(record.request_id, ())
+            prior_status = "Accepted" if not prior else TASK_STATUS_BY_EVENT[prior[-1].event_type]
+            payload = record.payload
+            for payload_key, identity in (("request_id", record.request_id),
+                                          ("event_id", record.event_id)):
+                if payload_key in payload and payload[payload_key] != identity:
+                    raise JournalCorruptionError(
+                        f"{record.event_type} payload {payload_key} differs from Journal identity."
+                    )
+
+            if record.event_type == "Committed":
+                if prior_status != "CommitPending":
+                    raise JournalCorruptionError(
+                        "Legacy Committed is only readable after CommitPending."
+                    )
+
+            if record.event_type == "CandidateReady":
+                digest = payload.get("candidate_sha256")
+                ready_claim = next(
+                    (item for item in reversed(prior)
+                     if item.event_type in {"Claimed", "Renewed", "Recovered"}),
+                    None,
+                )
+                if (not isinstance(payload.get("candidate_ref"), str)
+                        or not payload["candidate_ref"]
+                        or not isinstance(digest, str)
+                        or len(digest) != 64
+                        or any(ch not in "0123456789abcdef" for ch in digest)
+                        or isinstance(payload.get("producer_claim_token"), bool)
+                        or not isinstance(payload.get("producer_claim_token"), int)
+                        or payload["producer_claim_token"] < 1
+                        or ready_claim is None
+                        or payload["producer_claim_token"] != ready_claim.payload.get("claim_token")):
+                    raise JournalCorruptionError(
+                        "CandidateReady lacks a valid candidate identity or current producer fencing token."
+                    )
+
+            if record.event_type in {"RenewIntent", "FailureIntent"}:
+                current_claim = next(
+                    (item for item in reversed(prior)
+                     if item.event_type in {"Claimed", "Renewed", "Recovered"}),
+                    None,
+                )
+                if current_claim is None:
+                    raise JournalCorruptionError(f"{record.event_type} has no confirmed current claim.")
+                if (payload.get("claim_token") != current_claim.payload.get("claim_token")
+                        or payload.get("worker_id") != current_claim.payload.get("worker_id")):
+                    raise JournalCorruptionError(
+                        f"{record.event_type} does not match the latest acknowledged fencing tuple."
+                    )
+                expected_revision = payload.get("expected_revision")
+                if (isinstance(expected_revision, bool) or not isinstance(expected_revision, int)
+                        or payload.get("projected_revision") != expected_revision + 1):
+                    raise JournalCorruptionError(
+                        f"{record.event_type} has an invalid expected/projected revision pair."
+                    )
+
+            if record.event_type == "CommitIntent":
+                ready_record = next(
+                    (item for item in reversed(prior) if item.event_type == "CandidateReady"),
+                    None,
+                )
+                current_claim = next(
+                    (item for item in reversed(prior)
+                     if item.event_type in {"Claimed", "Renewed", "Recovered"}),
+                    None,
+                )
+                if (ready_record is None or current_claim is None
+                        or payload.get("candidate_ref") != ready_record.payload.get("candidate_ref")
+                        or payload.get("candidate_sha256") != ready_record.payload.get("candidate_sha256")
+                        or payload.get("producer_claim_token")
+                        != ready_record.payload.get("producer_claim_token")
+                        or payload.get("commit_claim_token") != current_claim.payload.get("claim_token")
+                        or payload.get("worker_id") != current_claim.payload.get("worker_id")):
+                    raise JournalCorruptionError(
+                        "CommitIntent does not match CandidateReady and the current acknowledged claim."
+                    )
+                expected_revision = payload.get("expected_revision")
+                if (isinstance(expected_revision, bool) or not isinstance(expected_revision, int)
+                        or payload.get("projected_revision") != expected_revision + 1):
+                    raise JournalCorruptionError(
+                        "CommitIntent has an invalid expected/projected revision pair."
+                    )
+
+            expected_sources = ACK_SOURCE_TYPES.get(record.event_type)
+            if expected_sources is not None:
+                source_id = payload.get("source_intent_id")
+                source = by_transition.get(source_id)
+                if (not isinstance(source_id, str) or source is None
+                        or source.event_type not in expected_sources
+                        or source.request_id != record.request_id
+                        or source.event_id != record.event_id
+                        or source.sequence >= record.sequence):
+                    raise JournalCorruptionError(
+                        f"{record.event_type} has a missing, duplicate, or mismatched source_intent_id."
+                    )
+                TaskJournal._validate_ack_identity(source, record)
+                previous_ack = acknowledged_sources.get(source_id)
+                if previous_ack is not None and previous_ack.transition_id != record.transition_id:
+                    raise JournalCorruptionError(
+                        "A source intent cannot have more than one distinct acknowledgement."
+                    )
+                acknowledged_sources[source_id] = record
+
+            if record.event_type in {"ClosedConflict", "Superseded"}:
+                source_id = payload.get("source_intent_id")
+                source = by_transition.get(source_id)
+                if (not isinstance(source_id, str) or source is None
+                        or source.event_type not in PENDING_INTENT_TYPES
+                        or source.request_id != record.request_id
+                        or source.event_id != record.event_id
+                        or source.sequence >= record.sequence):
+                    raise JournalCorruptionError(
+                        f"{record.event_type} must reference one prior pending intent."
+                    )
+
+            if record.event_type == "Failed":
+                source_id = payload.get("source_intent_id")
+                source = by_transition.get(source_id)
+                if (not isinstance(source_id, str) or source is None
+                        or source.event_type not in {"FailureIntent", "RecoveryIntent"}
+                        or source.request_id != record.request_id
+                        or source.event_id != record.event_id
+                        or source.sequence >= record.sequence):
+                    raise JournalCorruptionError(
+                        "Failed must reference one prior FailureIntent or RecoveryIntent."
+                    )
+                TaskJournal._validate_ack_identity(source, record)
+                if source.event_type == "FailureIntent":
+                    for key in ("error_code", "error_message"):
+                        if payload.get(key) != source.payload.get(key):
+                            raise JournalCorruptionError(
+                                f"Failed acknowledgement {key} differs from FailureIntent."
+                            )
+                elif payload.get("reason") != source.payload.get("reason"):
+                    raise JournalCorruptionError(
+                        "Interrupted Failed acknowledgement reason differs from RecoveryIntent."
+                    )
+                previous_ack = acknowledged_sources.get(source_id)
+                if previous_ack is not None and previous_ack.transition_id != record.transition_id:
+                    raise JournalCorruptionError(
+                        "A source intent cannot have more than one distinct acknowledgement."
+                    )
+                acknowledged_sources[source_id] = record
+
+            if record.event_type == "RecoveryIntent":
+                kind = payload.get("recovery_kind")
+                if kind not in {"no_candidate_interruption", "candidate_adoption"}:
+                    raise JournalCorruptionError("RecoveryIntent has an invalid recovery_kind.")
+                source_id = payload.get("source_intent_id")
+                source = by_transition.get(source_id)
+                valid_sources = (
+                    {"ClaimIntent", "RenewIntent", "FailureIntent"}
+                    if kind == "no_candidate_interruption"
+                    else {"CandidateReady", "CommitIntent", "Recovered", "RecoveryIntent"}
+                )
+                if (not isinstance(source_id, str) or source is None
+                        or source.event_type not in valid_sources
+                        or source.request_id != record.request_id
+                        or source.event_id != record.event_id):
+                    raise JournalCorruptionError(
+                        "RecoveryIntent must reference exactly one prior source intent."
+                    )
+                round_id = payload.get("recovery_round_id")
+                attempt_seq = payload.get("attempt_seq")
+                if (not isinstance(round_id, str) or not round_id
+                        or isinstance(attempt_seq, bool) or not isinstance(attempt_seq, int)
+                        or attempt_seq < 1):
+                    raise JournalCorruptionError("RecoveryIntent round/attempt identity is invalid.")
+                if kind == "candidate_adoption":
+                    candidate_ready = next(
+                        (item for item in reversed(prior) if item.event_type == "CandidateReady"),
+                        None,
+                    )
+                    if (candidate_ready is None
+                            or payload.get("candidate_ref") != candidate_ready.payload.get("candidate_ref")
+                            or payload.get("candidate_sha256") != candidate_ready.payload.get("candidate_sha256")
+                            or payload.get("producer_claim_token")
+                            != candidate_ready.payload.get("producer_claim_token")):
+                        raise JournalCorruptionError(
+                            "Candidate adoption RecoveryIntent differs from durable CandidateReady identity."
+                        )
+                    source_token = (
+                        source.payload.get("claim_token")
+                        if source.event_type == "Recovered"
+                        else source.payload.get("commit_claim_token")
+                        if source.event_type == "CommitIntent"
+                        else payload.get("expired_claim_token")
+                    )
+                    if source_token is not None and payload.get("expired_claim_token") != source_token:
+                        raise JournalCorruptionError(
+                            "Candidate adoption RecoveryIntent uses a stale source fencing token."
+                        )
+                key = (record.request_id, kind, round_id)
+                prior_attempts = recovery_intents.setdefault(key, [])
+                if not prior_attempts:
+                    if attempt_seq != 1 or payload.get("previous_transition_id") not in (None, ""):
+                        raise JournalCorruptionError("The first RecoveryIntent attempt must be sequence 1.")
+                    if kind == "candidate_adoption" and source.event_type == "RecoveryIntent":
+                        raise JournalCorruptionError(
+                            "A new candidate recovery round must be sourced by a confirmed Recovered event."
+                        )
+                    if kind == "candidate_adoption" and source.event_type == "Recovered":
+                        if source.payload.get("source_intent_id") is None or not any(
+                            item.event_type == "Recovered"
+                            and item.payload.get("source_intent_id") == source.payload.get("source_intent_id")
+                            for item in prior
+                        ):
+                            raise JournalCorruptionError(
+                                "A new candidate recovery round must follow the prior Recovered acknowledgement."
+                            )
+                else:
+                    previous = prior_attempts[-1]
+                    if kind == "no_candidate_interruption":
+                        raise JournalCorruptionError(
+                            "No-candidate recovery retries must reuse the original RecoveryIntent."
+                        )
+                    if (attempt_seq != previous.payload.get("attempt_seq", 0) + 1
+                            or payload.get("previous_transition_id") != previous.transition_id
+                            or payload.get("supersedes_intent_id") != previous.transition_id):
+                        raise JournalCorruptionError("Recovery adoption attempt chain is invalid.")
+                prior_attempts.append(record)
+
+            if record.event_type == "Recovered":
+                source = by_transition[payload["source_intent_id"]]
+                if source.payload.get("recovery_kind") != "candidate_adoption":
+                    raise JournalCorruptionError("Recovered must acknowledge a candidate adoption.")
+                if (payload.get("claim_token") != source.payload.get("expired_claim_token", 0) + 1
+                        or payload.get("projected_revision") != source.payload.get("expected_revision", 0) + 1
+                        or payload.get("attempts") != source.payload.get("attempts")):
+                    raise JournalCorruptionError("Recovered fencing/revision/attempt projection is invalid.")
+
+            if record.event_type == "Failed":
+                source = by_transition[payload["source_intent_id"]]
+                if source.event_type == "RecoveryIntent" and source.payload.get("recovery_kind") != "no_candidate_interruption":
+                    raise JournalCorruptionError("Failed from RecoveryIntent requires no-candidate interruption.")
+
+            by_transition[record.transition_id] = record
+            prior_by_request[record.request_id] = prior + (record,)
+
+    @staticmethod
+    def _validate_ack_identity(source, acknowledgement):
+        source_payload = source.payload
+        ack_payload = acknowledgement.payload
+        if source.request_id != acknowledgement.request_id or source.event_id != acknowledgement.event_id:
+            raise JournalCorruptionError("Acknowledgement identity differs from its source intent.")
+        aliases = (
+            ("claim_token", "claim_token"),
+            ("expired_claim_token", "expired_claim_token"),
+            ("producer_claim_token", "producer_claim_token"),
+            ("commit_claim_token", "commit_claim_token"),
+            ("worker_id", "worker_id"),
+            ("lease_until", "lease_until"),
+            ("candidate_ref", "candidate_ref"),
+            ("candidate_sha256", "candidate_sha256"),
+            ("report_ref", "report_ref"),
+            ("diagnosis_sha256", "diagnosis_sha256"),
+        )
+        for source_key, ack_key in aliases:
+            if source_key in source_payload:
+                if ack_key not in ack_payload:
+                    raise JournalCorruptionError(
+                        f"Acknowledgement is missing source identity field {ack_key}."
+                    )
+                expected_value = source_payload[source_key]
+                if acknowledgement.event_type == "Recovered" and ack_key == "worker_id":
+                    expected_value = source_payload.get("recovery_worker_id")
+                if expected_value != ack_payload[ack_key]:
+                    raise JournalCorruptionError(
+                        f"Acknowledgement {ack_key} differs from its source intent."
+                    )
+        expected_revision = source_payload.get("expected_revision")
+        acknowledgement_revision = ack_payload.get("expected_revision")
+        projected_revision = ack_payload.get("projected_revision")
+        if expected_revision is not None:
+            if (isinstance(expected_revision, bool) or not isinstance(expected_revision, int)
+                    or acknowledgement_revision != expected_revision
+                    or isinstance(projected_revision, bool) or not isinstance(projected_revision, int)
+                    or projected_revision != expected_revision + 1):
+                raise JournalCorruptionError(
+                    "Acknowledgement projected revision is not expected_revision + 1."
+                )
+
+    @staticmethod
+    def _validate_event_transition(prior_task, event_type, payload):
+        if (prior_task is not None and prior_task.status == "CommitPending"
+                and event_type == "FailureIntent"):
+            if payload.get("error_code") != "CandidateIntegrityFailure":
+                raise JournalTransitionConflict(
+                    "CommitPending may enter FailureIntent only for CandidateIntegrityFailure."
+                )
+            if not payload.get("candidate_ref") or not payload.get("candidate_sha256"):
+                raise JournalTransitionConflict(
+                    "CandidateIntegrityFailure after CommitIntent must identify the invalid candidate."
+                )
 
     def _quarantine_partial_tail(self, partial):
         suffix = f".partial.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}.{uuid.uuid4().hex}"
@@ -495,6 +848,16 @@ class TaskJournal:
                 if record.request_id == request_id
             )
             return JournalAppendResult(latest, prior_task, True)
+        if event_type != "Accepted":
+            prior_status = "Accepted" if prior_task is None else prior_task.status
+            allowed = _ALLOWED_TRANSITIONS.get(prior_status, frozenset())
+            if prior_task is not None and prior_task.latest_event_type == "Recovered":
+                allowed = frozenset({"CommitIntent", "FailureIntent", "RecoveryIntent"})
+            if event_type not in allowed:
+                raise JournalTransitionConflict(
+                    f"Illegal Journal transition {prior_status} -> {event_type}."
+                )
+            self._validate_event_transition(prior_task, event_type, payload)
 
         timestamp = _utc_now()
         body = {
@@ -510,6 +873,12 @@ class TaskJournal:
         record = dict(body)
         record["record_hash"] = _record_hash(body)
         encoded = (_canonical_json(record) + "\n").encode("utf-8")
+        # Validate the complete transition before touching the Journal. In
+        # particular, a missing/misrouted Ack source must never be fsynced and
+        # only discovered afterward by snapshot reconstruction.
+        appended = JournalRecord(**record)
+        updated_records = replay.records + (appended,)
+        updated_tasks = self._build_snapshots(updated_records)
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         descriptor = None
         try:
@@ -527,9 +896,6 @@ class TaskJournal:
             if descriptor is not None:
                 os.close(descriptor)
 
-        appended = JournalRecord(**record)
-        updated_records = replay.records + (appended,)
-        updated_tasks = self._build_snapshots(updated_records)
         return JournalAppendResult(appended, updated_tasks[request_id], False)
 
     def accept(self, request_id, event_id, payload=None):
@@ -539,7 +905,7 @@ class TaskJournal:
         if not isinstance(payload, dict):
             raise TypeError("payload must be a dictionary.")
         _canonical_json(payload)  # Fail before acquiring the lock if not JSON serializable.
-        transition_id = f"accepted:{request_id}"
+        transition_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"ai-iot-task-accepted:{request_id}"))
         with self._locked():
             replay = self._read_and_replay_locked()
             prior = replay.tasks.get(request_id)
@@ -574,6 +940,8 @@ class TaskJournal:
         self._validate_transition_id(transition_id)
         if event_type not in JOURNAL_EVENT_TYPES or event_type == "Accepted":
             raise ValueError(f"Unsupported lifecycle event type: {event_type!r}.")
+        if event_type == "Committed":
+            raise JournalTransitionConflict("Committed is read-only legacy data; append CommitConfirmed instead.")
         payload = {} if payload is None else payload
         if not isinstance(payload, dict):
             raise TypeError("payload must be a dictionary.")
